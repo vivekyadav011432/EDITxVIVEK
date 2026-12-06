@@ -167,6 +167,9 @@ header{mix-blend-mode:normal;color:var(--ink);background:color-mix(in srgb,var(-
 }
 .vid{min-height:300px}.vid.live{background:#000}
 @media(max-width:800px){.vid,.reel.vid,.thumb.vid,.rc.vid{min-height:min(100vw,420px)}}
+.vid,.reel.vid,.thumb.vid,.rc.vid{aspect-ratio:auto;min-height:0;width:100%;min-width:0;max-width:100%}
+.reel.vid{height:clamp(300px,48vw,540px)}.thumb.vid{height:clamp(300px,34vw,400px)}.rc.vid{height:clamp(300px,28vw,360px)}
+@media(max-width:800px){.reel.vid,.thumb.vid,.rc.vid{height:min(calc(100vw - 40px),380px)}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script></head><body>
 <div id="bar"></div><div class="grain"></div><div class="cur" id="cur"></div>
 
@@ -329,4 +332,3 @@ $$('[data-play]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();c
 /* marquee */
 $('#mq').innerHTML=Array(8).fill('Cut by cut <em>•</em> Story first <em>•</em> ').join('');
 </script></body></html>
-
