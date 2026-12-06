@@ -165,6 +165,8 @@ header{mix-blend-mode:normal;color:var(--ink);background:color-mix(in srgb,var(-
 .rc.vid{padding:0}.fo{display:none}
 .reel.vid{margin-top:40px}
 }
+.vid{min-height:300px}.vid.live{background:#000}
+@media(max-width:800px){.vid,.reel.vid,.thumb.vid,.rc.vid{min-height:min(100vw,420px)}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script></head><body>
 <div id="bar"></div><div class="grain"></div><div class="cur" id="cur"></div>
 
@@ -327,3 +329,4 @@ $$('[data-play]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();c
 /* marquee */
 $('#mq').innerHTML=Array(8).fill('Cut by cut <em>•</em> Story first <em>•</em> ').join('');
 </script></body></html>
+
