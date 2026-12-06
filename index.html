@@ -155,6 +155,16 @@ input,select,textarea{font:inherit;padding:14px;border-radius:10px;border:1.5px 
 .vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;z-index:5;background:#000;border-radius:inherit}
 .vid.live .play,.vid.live .go,.vid.live b,.vid.live .tc{opacity:0}
 .rc.vid{cursor:default}
+.reel.vid,.thumb.vid,.rc.vid{aspect-ratio:16/9}
+.vid iframe,.vid video{background:#000;object-fit:contain}
+.vid.live::before,.vid.live::after{display:none}
+@media(max-width:800px),(hover:none){
+.grain{display:none}
+header{mix-blend-mode:normal;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rc:hover,.card:hover,.thumb:hover i.bg{transform:none}
+.rc.vid{padding:0}.fo{display:none}
+.reel.vid{margin-top:40px}
+}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script></head><body>
 <div id="bar"></div><div class="grain"></div><div class="cur" id="cur"></div>
 
@@ -305,7 +315,7 @@ const FILES={/* 'DRIVE_FILE_ID':'videos/clip.mp4' — add your own mp4 files her
 const vs=$$('.vid'),ratio=new Map();let active=null;
 const mount=v=>{if(v._m)return;const f=FILES[v.dataset.drive];let el;
  if(f){el=document.createElement('video');el.src=f;el.muted=true;el.loop=true;el.playsInline=true;el.setAttribute('playsinline','');el.controls=true}
- else{el=document.createElement('iframe');el.allow='autoplay; fullscreen';el.setAttribute('allowfullscreen','');el.title='Video player'}
+ else{el=document.createElement('iframe');el.allow='autoplay; fullscreen; picture-in-picture';el.setAttribute('playsinline','');el.setAttribute('allowfullscreen','');el.title='Video player'}
  v.appendChild(el);v._m=el};
 const start=v=>{mount(v);const el=v._m;if(el.tagName==='VIDEO')el.play().catch(()=>{});else if(!el.dataset.on){el.src='https://drive.google.com/file/d/'+v.dataset.drive+'/preview?autoplay=1&mute=1';el.dataset.on='1'}v.classList.add('live')};
 const stop=v=>{const el=v._m;if(!el)return;if(el.tagName==='VIDEO')el.pause();else{el.src='about:blank';el.dataset.on=''}v.classList.remove('live')};
